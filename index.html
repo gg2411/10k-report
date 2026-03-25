@@ -3,433 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Read a 10-K Report</title>
+  <title>10-K Decoded — Learn to Read a Company's Story</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Progress Bar -->
-  <div class="progress-bar" id="progressBar"></div>
 
-  <!-- Reading Time Badge -->
-  <div class="reading-badge" id="readingBadge">
-    <span class="reading-icon">&#9201;</span>
-    <span id="readingTime">~8 min read</span>
+  <!-- ===== Progress ===== -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-logo">10-K Decoded</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="topbar-time" id="topbarTime">~8 min</span>
+    </div>
   </div>
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">10-K Guide</a>
-      <div class="nav-links">
-        <a href="#what-is-10k" class="nav-link">What is a 10-K?</a>
-        <a href="#sections" class="nav-link">Sections</a>
-        <a href="#example" class="nav-link">Real Example</a>
-        <a href="#cheatsheet" class="nav-link">Cheat Sheet</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="hero-gradient"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-badge fade-up">YOUR 8-MINUTE GUIDE</div>
-      <h1 class="hero-title fade-up">
-        How to Read a<br />
-        <span class="hero-accent">10-K Report</span>
-      </h1>
-      <p class="hero-sub fade-up">
-        Every public company tells its full story once a year.<br />
-        Learn how to read it — no finance degree needed.
-      </p>
-      <a href="#what-is-10k" class="hero-cta fade-up">
-        Start Learning
-        <span class="cta-arrow">&darr;</span>
-      </a>
-    </div>
-    <div class="scroll-indicator">
-      <div class="scroll-mouse">
-        <div class="scroll-dot"></div>
-      </div>
+  <!-- ===== 1. Hero ===== -->
+  <section class="screen hero" id="hero">
+    <div class="container narrow">
+      <p class="label">INTERACTIVE GUIDE</p>
+      <h1>Learn to Read a<br /><span class="gradient-text">10-K Report</span></h1>
+      <p class="subtitle">Every public company files one every year. It's the most honest document a company produces. In 8 minutes, you'll know how to read it.</p>
+      <button class="btn-primary" onclick="scrollToEl('#intro')">Start Learning</button>
     </div>
   </section>
 
-  <!-- What is a 10-K -->
-  <section class="section section-white" id="what-is-10k">
-    <div class="container">
-      <div class="section-label fade-up">THE BASICS</div>
-      <h2 class="section-title fade-up">What is a 10-K Report?</h2>
-      <div class="intro-grid">
-        <div class="intro-card fade-up">
-          <div class="intro-icon">&#128220;</div>
-          <h3>Annual Report Card</h3>
-          <p>Think of a 10-K as a company's yearly report card. Every public company in the U.S. <strong>must</strong> file one with the SEC (Securities and Exchange Commission) — no exceptions.</p>
-        </div>
-        <div class="intro-card fade-up">
-          <div class="intro-icon">&#128269;</div>
-          <h3>The Real Story</h3>
-          <p>Unlike glossy annual reports, a 10-K is <strong>legally required to be honest</strong>. Companies can't sugarcoat things here — they have to disclose risks, problems, and exactly how the money flows.</p>
-        </div>
-        <div class="intro-card fade-up">
-          <div class="intro-icon">&#127919;</div>
-          <h3>Why Should You Care?</h3>
-          <p>Whether you're investing, job hunting, or just curious — the 10-K tells you if a company is <strong>healthy, struggling, or hiding something</strong>.</p>
-        </div>
-      </div>
+  <!-- ===== 2. Intro — What is a 10-K? ===== -->
+  <section class="screen" id="intro">
+    <div class="container narrow">
+      <p class="label">THE BASICS</p>
+      <h2>What is a 10-K?</h2>
+      <p class="body-text">A 10-K is a company's annual report to the government. Unlike marketing materials, <strong>it's legally required to be honest</strong>.</p>
 
-      <div class="callout fade-up">
-        <div class="callout-icon">&#128161;</div>
-        <div class="callout-text">
-          <strong>Fun fact:</strong> The "K" stands for nothing special — it's just the SEC form number. But the info inside? That's pure gold for understanding any company.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Anatomy Overview -->
-  <section class="section section-dark" id="sections">
-    <div class="container">
-      <div class="section-label fade-up" style="color: var(--accent)">THE ANATOMY</div>
-      <h2 class="section-title fade-up" style="color: #fff">
-        A 10-K Has 4 Main Parts
-      </h2>
-      <p class="section-sub fade-up" style="color: rgba(255,255,255,0.7)">
-        Don't worry — you don't need to read all 200+ pages.<br />Here's what matters and where to find it.
-      </p>
-
-      <div class="parts-timeline">
-        <!-- Part 1 -->
-        <div class="part-block fade-up" id="part1">
-          <div class="part-number">Part I</div>
-          <div class="part-content">
-            <h3 class="part-title">The Business</h3>
-            <p class="part-desc">This is where the company explains <em>what it does</em> and <em>what could go wrong</em>.</p>
-            <div class="part-items">
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 1</span>
-                  <span class="item-name">Business Overview</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's what we do and how we make money." Read this first to understand the company's core business, products, and competitive advantages.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag hot">Item 1A</span>
-                  <span class="item-name">Risk Factors</span>
-                  <span class="item-badge">&#11088; Must Read</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's everything that could hurt us." This is the <strong>most honest section</strong> of the entire report. Companies legally must list every significant risk. New risks that appear year-over-year are especially important.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 2</span>
-                  <span class="item-name">Properties</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's our real estate." Offices, factories, warehouses. Quick scan — mostly useful to see if they own or lease.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 3</span>
-                  <span class="item-name">Legal Proceedings</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here are the lawsuits we're dealing with." Check if there are any big, costly legal battles that could hurt the company.</p>
-              </div>
+      <div class="interact-prompt">Tap each card to learn more</div>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front">
+            <div class="flip-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
+            <h3>Who files it?</h3>
+          </div>
+          <div class="flip-back">
+            <p>Every U.S. public company — Apple, Nike, Netflix, Tesla. If it's on the stock market, it has a 10-K.</p>
           </div>
         </div>
-
-        <!-- Part 2 -->
-        <div class="part-block fade-up" id="part2">
-          <div class="part-number">Part II</div>
-          <div class="part-content">
-            <h3 class="part-title">The Money</h3>
-            <p class="part-desc">The financial meat of the report. This tells you <em>how much money comes in, goes out, and what's left</em>.</p>
-            <div class="part-items">
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 5</span>
-                  <span class="item-name">Stock Performance</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's how our stock has done." Shows stock price history and if the company buys back its own shares (usually a good sign).</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 6</span>
-                  <span class="item-name">Selected Financial Data</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here are our key numbers over 5 years." A quick snapshot to see if revenue and profits are trending up or down.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag hot">Item 7</span>
-                  <span class="item-name">MD&A (Management Discussion)</span>
-                  <span class="item-badge">&#11088; Must Read</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's what management thinks about the numbers." The CEO and CFO explain <em>why</em> revenue went up or down, what they're investing in, and where they see the business heading. This is your <strong>window into leadership's thinking</strong>.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag hot">Item 8</span>
-                  <span class="item-name">Financial Statements</span>
-                  <span class="item-badge">&#11088; Must Read</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here are the official numbers." The three big financial statements live here — income statement, balance sheet, and cash flow statement. We'll break these down below.</p>
-              </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front">
+            <div class="flip-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
+            <h3>When?</h3>
+          </div>
+          <div class="flip-back">
+            <p>Once a year, within 60-90 days after the fiscal year ends. Most are filed between January and March.</p>
           </div>
         </div>
-
-        <!-- Part 3 -->
-        <div class="part-block fade-up" id="part3">
-          <div class="part-number">Part III</div>
-          <div class="part-content">
-            <h3 class="part-title">The People</h3>
-            <p class="part-desc">Who runs the company and <em>how much they get paid</em>.</p>
-            <div class="part-items">
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 10</span>
-                  <span class="item-name">Directors & Officers</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's who's in charge." Backgrounds of the leadership team and board members.</p>
-              </div>
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 11</span>
-                  <span class="item-name">Executive Compensation</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here's what the top people earn." Check if CEO pay is reasonable compared to company performance. Huge pay + poor results = red flag.</p>
-              </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front">
+            <div class="flip-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
+            <h3>Why trust it?</h3>
           </div>
-        </div>
-
-        <!-- Part 4 -->
-        <div class="part-block fade-up" id="part4">
-          <div class="part-number">Part IV</div>
-          <div class="part-content">
-            <h3 class="part-title">The Paperwork</h3>
-            <p class="part-desc">Supporting documents and fine print.</p>
-            <div class="part-items">
-              <div class="part-item">
-                <div class="item-header">
-                  <span class="item-tag">Item 15</span>
-                  <span class="item-name">Exhibits & Signatures</span>
-                </div>
-                <p class="item-explain"><strong>Bottom line:</strong> "Here are the receipts." Contracts, certifications, and the auditor's report. The <strong>auditor's opinion</strong> matters — a "clean" opinion means the numbers check out. Anything else is a warning sign.</p>
-              </div>
-            </div>
+          <div class="flip-back">
+            <p>It's filed with the SEC (the government). Lying in a 10-K is a federal crime. That's why it's the most honest document a company produces.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- The 3 Financial Statements -->
-  <section class="section section-white" id="financials">
-    <div class="container">
-      <div class="section-label fade-up">THE BIG THREE</div>
-      <h2 class="section-title fade-up">3 Financial Statements<br />You Need to Know</h2>
-      <p class="section-sub fade-up">Every 10-K contains these three statements. Together, they tell the complete financial story.</p>
+  <!-- ===== 3. Interactive Map — 4 Parts ===== -->
+  <section class="screen bg-dark" id="map">
+    <div class="container narrow">
+      <p class="label light">ANATOMY OF A 10-K</p>
+      <h2 class="light">A 10-K Has 4 Parts</h2>
+      <p class="body-text light-muted">Click on each part to see what it covers and why it matters.</p>
 
-      <div class="finance-cards">
-        <div class="finance-card fade-up" style="--card-color: #10b981">
-          <div class="finance-card-header">
-            <div class="finance-card-icon">&#128200;</div>
-            <div class="finance-card-num">01</div>
+      <div class="doc-visual">
+        <div class="doc-page">
+          <div class="doc-header">FORM 10-K &mdash; Annual Report</div>
+          <div class="doc-section" data-part="1" onclick="showPart(1)">
+            <span class="doc-section-label">Part I</span>
+            <span class="doc-section-name">The Business</span>
+            <span class="doc-section-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
           </div>
-          <h3>Income Statement</h3>
-          <p class="finance-card-aka">(aka Profit & Loss)</p>
-          <p class="finance-analogy"><strong>Think of it as:</strong> Your paycheck minus your expenses. What's left is your profit.</p>
-          <div class="finance-formula">
-            <span class="formula-item positive">Revenue</span>
-            <span class="formula-op">&minus;</span>
-            <span class="formula-item negative">Expenses</span>
-            <span class="formula-op">=</span>
-            <span class="formula-item result">Profit (or Loss)</span>
+          <div class="doc-section" data-part="2" onclick="showPart(2)">
+            <span class="doc-section-label">Part II</span>
+            <span class="doc-section-name">The Money</span>
+            <span class="doc-section-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
           </div>
-          <div class="finance-lookfor">
-            <h4>&#128270; What to look for:</h4>
-            <ul>
-              <li>Is revenue growing year over year?</li>
-              <li>Are profits growing faster than revenue? (= getting more efficient)</li>
-              <li>Are expenses growing out of control?</li>
-            </ul>
+          <div class="doc-section" data-part="3" onclick="showPart(3)">
+            <span class="doc-section-label">Part III</span>
+            <span class="doc-section-name">The People</span>
+            <span class="doc-section-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="doc-section" data-part="4" onclick="showPart(4)">
+            <span class="doc-section-label">Part IV</span>
+            <span class="doc-section-name">The Paperwork</span>
+            <span class="doc-section-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
           </div>
         </div>
 
-        <div class="finance-card fade-up" style="--card-color: #3b82f6">
-          <div class="finance-card-header">
-            <div class="finance-card-icon">&#9878;</div>
-            <div class="finance-card-num">02</div>
-          </div>
-          <h3>Balance Sheet</h3>
-          <p class="finance-card-aka">(Snapshot of wealth)</p>
-          <p class="finance-analogy"><strong>Think of it as:</strong> Everything you own minus everything you owe. The difference is your net worth.</p>
-          <div class="finance-formula">
-            <span class="formula-item positive">Assets</span>
-            <span class="formula-op">&minus;</span>
-            <span class="formula-item negative">Liabilities</span>
-            <span class="formula-op">=</span>
-            <span class="formula-item result">Equity</span>
-          </div>
-          <div class="finance-lookfor">
-            <h4>&#128270; What to look for:</h4>
-            <ul>
-              <li>Does the company have more assets than debt?</li>
-              <li>How much cash do they have on hand?</li>
-              <li>Is debt increasing or decreasing over time?</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="finance-card fade-up" style="--card-color: #8b5cf6">
-          <div class="finance-card-header">
-            <div class="finance-card-icon">&#128176;</div>
-            <div class="finance-card-num">03</div>
-          </div>
-          <h3>Cash Flow Statement</h3>
-          <p class="finance-card-aka">(Follow the money)</p>
-          <p class="finance-analogy"><strong>Think of it as:</strong> Your bank account activity — money coming in and going out. Profit on paper doesn't always mean cash in the bank.</p>
-          <div class="finance-formula three">
-            <span class="formula-item positive">Operations</span>
-            <span class="formula-op">+</span>
-            <span class="formula-item negative">Investing</span>
-            <span class="formula-op">+</span>
-            <span class="formula-item result">Financing</span>
-          </div>
-          <div class="finance-lookfor">
-            <h4>&#128270; What to look for:</h4>
-            <ul>
-              <li>Is cash from operations positive? (= making real money)</li>
-              <li>Are they investing in growth?</li>
-              <li>Are they taking on debt or paying it off?</li>
-            </ul>
+        <div class="doc-detail" id="docDetail">
+          <div class="doc-detail-placeholder">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+            <span>Click a section to explore</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Real Example: Apple -->
-  <section class="section section-gradient" id="example">
-    <div class="container">
-      <div class="section-label fade-up" style="color: var(--accent)">REAL-WORLD EXAMPLE</div>
-      <h2 class="section-title fade-up" style="color: #fff">
-        Let's Read Apple's 10-K
-      </h2>
-      <p class="section-sub fade-up" style="color: rgba(255,255,255,0.7)">
-        Apple (AAPL) is one of the most-read 10-K filings. Let's walk through key sections using their actual report as an example.
-      </p>
+  <!-- ===== 4. Financial Statements — Interactive ===== -->
+  <section class="screen" id="financials">
+    <div class="container narrow">
+      <p class="label">THE BIG THREE</p>
+      <h2>3 Financial Statements</h2>
+      <p class="body-text">Every 10-K contains three key financial statements. Match each description to the correct statement.</p>
 
-      <div class="example-flow">
-        <!-- Step 1 -->
-        <div class="example-step fade-up">
-          <div class="step-marker">
-            <div class="step-num">1</div>
-            <div class="step-line"></div>
+      <div class="match-game" id="matchGame">
+        <div class="match-targets">
+          <div class="match-target" data-answer="income">
+            <div class="match-target-title">Income Statement</div>
+            <div class="match-target-sub">aka "Profit & Loss"</div>
+            <div class="match-dropzone" data-answer="income"></div>
           </div>
-          <div class="step-content">
-            <div class="step-tag">Item 1 &mdash; Business</div>
-            <h3>What Apple Says It Does</h3>
-            <div class="step-quote">
-              "Apple designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services."
-            </div>
-            <div class="step-plain">
-              <strong>In plain English:</strong> They make iPhones, Macs, iPads, Apple Watches, and AirPods — plus services like the App Store, iCloud, Apple Music, and Apple TV+. Notice how services are growing as a separate business.
-            </div>
+          <div class="match-target" data-answer="balance">
+            <div class="match-target-title">Balance Sheet</div>
+            <div class="match-target-sub">Snapshot of wealth</div>
+            <div class="match-dropzone" data-answer="balance"></div>
+          </div>
+          <div class="match-target" data-answer="cashflow">
+            <div class="match-target-title">Cash Flow Statement</div>
+            <div class="match-target-sub">Follow the money</div>
+            <div class="match-dropzone" data-answer="cashflow"></div>
           </div>
         </div>
+        <div class="match-options" id="matchOptions">
+          <button class="match-chip" data-value="income" onclick="handleMatch(this)">Revenue minus expenses equals profit</button>
+          <button class="match-chip" data-value="cashflow" onclick="handleMatch(this)">Tracks actual cash coming in and going out</button>
+          <button class="match-chip" data-value="balance" onclick="handleMatch(this)">Assets minus liabilities equals equity</button>
+        </div>
+      </div>
 
-        <!-- Step 2 -->
-        <div class="example-step fade-up">
-          <div class="step-marker">
-            <div class="step-num">2</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-tag">Item 1A &mdash; Risk Factors</div>
-            <h3>What Could Go Wrong</h3>
-            <div class="step-quote">
-              "Global markets are highly competitive and subject to rapid technological change..."
-            </div>
-            <div class="step-plain">
-              <strong>In plain English:</strong> Apple warns about competition (Samsung, Google), supply chain issues (most products made in China), regulatory risks (antitrust lawsuits), and dependence on the iPhone for most revenue. Smart investors compare these risks year-over-year to spot new concerns.
-            </div>
-          </div>
+      <div class="match-result" id="matchResult"></div>
+
+      <div class="formula-row" id="formulaReveal" style="display:none">
+        <div class="formula-card green-border">
+          <div class="formula-label">Income Statement</div>
+          <div class="formula-eq"><span class="tag green">Revenue</span> <span class="op">&minus;</span> <span class="tag red">Expenses</span> <span class="op">=</span> <span class="tag purple">Profit</span></div>
+        </div>
+        <div class="formula-card blue-border">
+          <div class="formula-label">Balance Sheet</div>
+          <div class="formula-eq"><span class="tag green">Assets</span> <span class="op">&minus;</span> <span class="tag red">Liabilities</span> <span class="op">=</span> <span class="tag purple">Equity</span></div>
+        </div>
+        <div class="formula-card purple-border">
+          <div class="formula-label">Cash Flow</div>
+          <div class="formula-eq"><span class="tag green">Operations</span> <span class="op">+</span> <span class="tag blue">Investing</span> <span class="op">+</span> <span class="tag purple">Financing</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Apple Example — Interactive Spotlight ===== -->
+  <section class="screen bg-subtle" id="apple">
+    <div class="container narrow">
+      <p class="label">REAL EXAMPLE</p>
+      <h2>Reading Apple's 10-K</h2>
+      <p class="body-text">Let's walk through Apple's actual 10-K. Click each section of the document to decode it.</p>
+
+      <div class="apple-explorer">
+        <div class="apple-tabs">
+          <button class="apple-tab active" onclick="showAppleTab(0, this)">Business</button>
+          <button class="apple-tab" onclick="showAppleTab(1, this)">Risks</button>
+          <button class="apple-tab" onclick="showAppleTab(2, this)">Financials</button>
+          <button class="apple-tab" onclick="showAppleTab(3, this)">MD&A</button>
         </div>
 
-        <!-- Step 3 -->
-        <div class="example-step fade-up">
-          <div class="step-marker">
-            <div class="step-num">3</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-tag">Item 7 &mdash; MD&A</div>
-            <h3>What Management Thinks</h3>
-            <div class="step-quote">
-              "Total net revenue increased 2% year-over-year... Services revenue reached an all-time high..."
+        <div class="apple-panels">
+          <!-- Business -->
+          <div class="apple-panel active" data-panel="0">
+            <div class="doc-mock">
+              <div class="doc-mock-header">Item 1 — Business</div>
+              <p class="doc-mock-text"><span class="highlight" data-tip="This tells you Apple isn't just an 'iPhone company' — they have hardware AND services.">Apple Inc. designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories</span>, and <span class="highlight" data-tip="Services (App Store, iCloud, Apple Music) are growing fast and have higher profit margins than hardware.">sells a variety of related services.</span></p>
             </div>
-            <div class="step-plain">
-              <strong>In plain English:</strong> Management explains that while iPhone sales dipped slightly, their services business (App Store, subscriptions) is booming and has higher profit margins. This tells you Apple is shifting from being <em>just</em> a hardware company to a services powerhouse.
+            <div class="tooltip-area" id="tooltipArea0">
+              <div class="tooltip-prompt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+                Hover or tap highlighted text to decode it
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Step 4 -->
-        <div class="example-step fade-up">
-          <div class="step-marker">
-            <div class="step-num">4</div>
-            <div class="step-line"></div>
-          </div>
-          <div class="step-content">
-            <div class="step-tag">Item 8 &mdash; Financials</div>
-            <h3>The Numbers (Simplified)</h3>
-            <div class="apple-numbers">
-              <div class="apple-num-card">
-                <div class="apple-num-label">Annual Revenue</div>
-                <div class="apple-num-value">$383B</div>
-                <div class="apple-num-trend up">&#9650; Stable giant</div>
-              </div>
-              <div class="apple-num-card">
-                <div class="apple-num-label">Net Profit</div>
-                <div class="apple-num-value">$97B</div>
-                <div class="apple-num-trend up">&#9650; ~25% margin</div>
-              </div>
-              <div class="apple-num-card">
-                <div class="apple-num-label">Cash on Hand</div>
-                <div class="apple-num-value">$30B</div>
-                <div class="apple-num-trend neutral">&#9679; Solid cushion</div>
-              </div>
-              <div class="apple-num-card">
-                <div class="apple-num-label">Total Debt</div>
-                <div class="apple-num-value">$108B</div>
-                <div class="apple-num-trend neutral">&#9679; Manageable</div>
+          <!-- Risks -->
+          <div class="apple-panel" data-panel="1">
+            <div class="doc-mock">
+              <div class="doc-mock-header">Item 1A — Risk Factors</div>
+              <p class="doc-mock-text"><span class="highlight" data-tip="Translation: 'Samsung and Google are always trying to take our customers.'">Global markets are highly competitive and subject to rapid technological change.</span> <span class="highlight" data-tip="Translation: 'If our China factories shut down, we're in trouble.' This actually happened during COVID.">The Company's operations and performance depend significantly on global and regional economic conditions and adverse macroeconomic conditions.</span></p>
+            </div>
+            <div class="tooltip-area" id="tooltipArea1">
+              <div class="tooltip-prompt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+                Hover or tap highlighted text to decode it
               </div>
             </div>
-            <div class="step-plain">
-              <strong>In plain English:</strong> Apple makes ~$383 billion in revenue and keeps about 25 cents of profit for every dollar earned — that's excellent. They carry debt, but their cash flow easily covers it. This is a financially healthy company.
-            </div>
           </div>
-        </div>
 
-        <!-- Step 5 -->
-        <div class="example-step fade-up">
-          <div class="step-marker">
-            <div class="step-num">5</div>
+          <!-- Financials -->
+          <div class="apple-panel" data-panel="2">
+            <div class="doc-mock">
+              <div class="doc-mock-header">Item 8 — Financial Highlights</div>
+              <div class="apple-stats">
+                <div class="apple-stat" onclick="this.classList.toggle('revealed')">
+                  <div class="stat-front">
+                    <div class="stat-label">Revenue</div>
+                    <div class="stat-value">$383B</div>
+                  </div>
+                  <div class="stat-insight">That's over $1 billion in sales every single day.</div>
+                </div>
+                <div class="apple-stat" onclick="this.classList.toggle('revealed')">
+                  <div class="stat-front">
+                    <div class="stat-label">Net Profit</div>
+                    <div class="stat-value">$97B</div>
+                  </div>
+                  <div class="stat-insight">25% profit margin — they keep $0.25 of every dollar earned.</div>
+                </div>
+                <div class="apple-stat" onclick="this.classList.toggle('revealed')">
+                  <div class="stat-front">
+                    <div class="stat-label">Cash</div>
+                    <div class="stat-value">$30B</div>
+                  </div>
+                  <div class="stat-insight">Enough cash to buy most companies outright.</div>
+                </div>
+                <div class="apple-stat" onclick="this.classList.toggle('revealed')">
+                  <div class="stat-front">
+                    <div class="stat-label">Debt</div>
+                    <div class="stat-value">$108B</div>
+                  </div>
+                  <div class="stat-insight">Sounds high, but their yearly cash flow easily covers it.</div>
+                </div>
+              </div>
+              <p class="tap-hint">Tap each number to see what it really means</p>
+            </div>
           </div>
-          <div class="step-content">
-            <div class="step-tag">Item 11 &mdash; Compensation</div>
-            <h3>What the CEO Makes</h3>
-            <div class="step-plain">
-              Tim Cook's total compensation is publicly disclosed. In recent filings, it's been around <strong>$63 million</strong>, mostly in stock awards tied to Apple's performance. When CEO pay is tied to company performance, that's generally a good sign — it means their incentives align with shareholders.
+
+          <!-- MD&A -->
+          <div class="apple-panel" data-panel="3">
+            <div class="doc-mock">
+              <div class="doc-mock-header">Item 7 — Management Discussion</div>
+              <p class="doc-mock-text"><span class="highlight" data-tip="Management is basically saying: 'iPhone sales plateaued, but don't worry — we're becoming a services company now.'">Total net revenue increased 2% year-over-year.</span> <span class="highlight" data-tip="This is the key insight: Services (App Store, iCloud, Apple TV+) have much higher profit margins than hardware. Apple is shifting its business model.">Services revenue reached an all-time high, reflecting growth across the App Store, advertising, cloud services, and subscription offerings.</span></p>
+            </div>
+            <div class="tooltip-area" id="tooltipArea3">
+              <div class="tooltip-prompt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+                Hover or tap highlighted text to decode it
+              </div>
             </div>
           </div>
         </div>
@@ -437,144 +277,64 @@
     </div>
   </section>
 
-  <!-- Red Flags & Green Flags -->
-  <section class="section section-white" id="flags">
-    <div class="container">
-      <div class="section-label fade-up">QUICK REFERENCE</div>
-      <h2 class="section-title fade-up">Red Flags vs. Green Flags</h2>
-      <p class="section-sub fade-up">When reading any 10-K, watch for these signals.</p>
+  <!-- ===== 6. Red Flag Spotter — Interactive Exercise ===== -->
+  <section class="screen" id="flags">
+    <div class="container narrow">
+      <p class="label">PRACTICE</p>
+      <h2>Spot the Red Flags</h2>
+      <p class="body-text">Real 10-K analysis means knowing what's good and what's concerning. For each statement, decide if it's a red flag or a green flag.</p>
 
-      <div class="flags-grid">
-        <div class="flag-col red fade-up">
-          <div class="flag-header red">
-            <span class="flag-icon">&#128308;</span>
-            <h3>Red Flags</h3>
+      <div class="flag-game" id="flagGame">
+        <div class="flag-card" id="flagCard">
+          <div class="flag-counter" id="flagCounter">1 / 6</div>
+          <p class="flag-statement" id="flagStatement"></p>
+          <div class="flag-buttons">
+            <button class="flag-btn red" onclick="answerFlag('red')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+              Red Flag
+            </button>
+            <button class="flag-btn green" onclick="answerFlag('green')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+              Green Flag
+            </button>
           </div>
-          <ul class="flag-list">
-            <li>Revenue declining for multiple years</li>
-            <li>Debt growing faster than revenue</li>
-            <li>Auditor gives a "qualified" or "adverse" opinion</li>
-            <li>New risk factors appearing each year</li>
-            <li>Management discussion avoids bad results</li>
-            <li>Huge executive pay despite poor performance</li>
-            <li>Frequent changes in accounting methods</li>
-            <li>Cash flow from operations is negative</li>
-          </ul>
+          <div class="flag-feedback" id="flagFeedback"></div>
         </div>
-        <div class="flag-col green fade-up">
-          <div class="flag-header green">
-            <span class="flag-icon">&#128994;</span>
-            <h3>Green Flags</h3>
-          </div>
-          <ul class="flag-list">
-            <li>Consistent revenue and profit growth</li>
-            <li>Strong cash flow from operations</li>
-            <li>Clean auditor opinion ("unqualified")</li>
-            <li>Decreasing debt over time</li>
-            <li>Management addresses challenges honestly</li>
-            <li>CEO pay tied to performance</li>
-            <li>Investing in R&D and future growth</li>
-            <li>Growing profit margins</li>
-          </ul>
-        </div>
+        <div class="flag-score" id="flagScore"></div>
       </div>
     </div>
   </section>
 
-  <!-- Cheat Sheet -->
-  <section class="section section-dark" id="cheatsheet">
-    <div class="container">
-      <div class="section-label fade-up" style="color: var(--accent)">YOUR CHEAT SHEET</div>
-      <h2 class="section-title fade-up" style="color: #fff">
-        The 5-Step 10-K Speed Read
-      </h2>
-      <p class="section-sub fade-up" style="color: rgba(255,255,255,0.7)">
-        Don't have time to read 200 pages? Follow this order.
-      </p>
+  <!-- ===== 7. Quiz ===== -->
+  <section class="screen bg-dark" id="quiz">
+    <div class="container narrow">
+      <p class="label light">KNOWLEDGE CHECK</p>
+      <h2 class="light">Test What You Learned</h2>
+      <p class="body-text light-muted">5 questions. Instant feedback after each one.</p>
 
-      <div class="speed-steps">
-        <div class="speed-step fade-up">
-          <div class="speed-num">01</div>
-          <div class="speed-body">
-            <h3>Start with Item 1A &mdash; Risk Factors</h3>
-            <p>This is where companies are <em>forced</em> to be honest. Compare with the previous year's filing to see what's new.</p>
-          </div>
-          <div class="speed-time">~2 min</div>
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-progress">
+          <span id="quizNum">1</span> / 5
         </div>
-        <div class="speed-step fade-up">
-          <div class="speed-num">02</div>
-          <div class="speed-body">
-            <h3>Read Item 7 &mdash; MD&A</h3>
-            <p>Get management's explanation for the numbers. Look for what they emphasize — and what they downplay.</p>
-          </div>
-          <div class="speed-time">~3 min</div>
-        </div>
-        <div class="speed-step fade-up">
-          <div class="speed-num">03</div>
-          <div class="speed-body">
-            <h3>Scan the Income Statement</h3>
-            <p>Revenue, expenses, profit. Are things trending up or down? That's the headline story.</p>
-          </div>
-          <div class="speed-time">~1 min</div>
-        </div>
-        <div class="speed-step fade-up">
-          <div class="speed-num">04</div>
-          <div class="speed-body">
-            <h3>Check Cash Flow Statement</h3>
-            <p>Is cash from operations positive? A company can show profit on paper but be bleeding cash. This is the reality check.</p>
-          </div>
-          <div class="speed-time">~1 min</div>
-        </div>
-        <div class="speed-step fade-up">
-          <div class="speed-num">05</div>
-          <div class="speed-body">
-            <h3>Glance at the Auditor's Opinion</h3>
-            <p>"Unqualified" = clean bill of health. Anything else? Dig deeper or walk away.</p>
-          </div>
-          <div class="speed-time">~30 sec</div>
-        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="btn-primary quiz-next" id="quizNext" style="display:none" onclick="nextQuestion()">Next Question</button>
+      </div>
+
+      <div class="quiz-results" id="quizResults" style="display:none">
+        <div class="results-score" id="resultsScore"></div>
+        <div class="results-message" id="resultsMessage"></div>
+        <div class="results-review" id="resultsReview"></div>
+        <button class="btn-primary" onclick="scrollToEl('#hero')">Back to Top</button>
       </div>
     </div>
   </section>
 
-  <!-- Where to Find -->
-  <section class="section section-white" id="where">
-    <div class="container">
-      <div class="section-label fade-up">GET STARTED</div>
-      <h2 class="section-title fade-up">Where to Find 10-K Reports</h2>
-
-      <div class="where-cards">
-        <div class="where-card fade-up">
-          <div class="where-num">1</div>
-          <h3>SEC EDGAR</h3>
-          <p>The official government database. Search any public company and find all their filings for free.</p>
-          <div class="where-url">sec.gov/cgi-bin/browse-edgar</div>
-        </div>
-        <div class="where-card fade-up">
-          <div class="where-num">2</div>
-          <h3>Company Website</h3>
-          <p>Go to any public company's website and look for "Investor Relations" — usually in the footer. Their 10-K will be there.</p>
-          <div class="where-url">company.com/investor-relations</div>
-        </div>
-        <div class="where-card fade-up">
-          <div class="where-num">3</div>
-          <h3>Financial Sites</h3>
-          <p>Sites like Yahoo Finance, Google Finance, and others link directly to SEC filings from any stock page.</p>
-          <div class="where-url">finance.yahoo.com &rarr; search &rarr; Financials</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
+  <!-- ===== Footer ===== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content fade-up">
-        <h2 class="footer-title">Now You Know How to<br />Read a 10-K Report</h2>
-        <p class="footer-sub">Next time you hear about a company, look up their 10-K.<br />The real story is always in the filing.</p>
-        <div class="footer-divider"></div>
-        <p class="footer-credit">Built for educational purposes &mdash; UI Course Project</p>
-      </div>
+    <div class="container narrow">
+      <p class="footer-text">Built for educational purposes &mdash; UI Course Project</p>
     </div>
   </footer>
 
